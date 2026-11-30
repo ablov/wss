@@ -1,0 +1,7 @@
+{
+    "require": {
+        "cboden/ratchet": "^0.4.4",
+        "clue/redis-react": "^2.8",
+        "mongodb/mongodb": "^1.15"
+    }
+}

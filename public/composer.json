@@ -1,0 +1,6 @@
+{
+  "require": {
+    "ext-redis": "*",
+    "mongodb/mongodb": "^1.15"
+  }
+}

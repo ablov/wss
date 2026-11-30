@@ -15,8 +15,6 @@ if (!$_SESSION['signed_in']) {
     <script src="js/lib/DebugSys.js"></script>
     <script src="js/lib/CloneSys.js"></script>
     <script src="js/lib/ScratchGame.js"></script>
-    <script src="js/connection.js"></script>
-    <script src="js/game.js"></script>
 
     <link rel="stylesheet" href="css/game.css">
 </head>
@@ -61,6 +59,8 @@ if (!$_SESSION['signed_in']) {
 </div>
 
 <script src="js/gamemenu.js"></script>
+<script src="js/connection.js"></script>
+<script src="js/game.js"></script>
 
 </body>
 

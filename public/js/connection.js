@@ -1,4 +1,6 @@
 const webSite = window.location.hostname;
+const port = window.location.port;
+
 let pos = {x:49.5, y:48.5};
 let currentUser = {playerStatus:"", username:""};
 let otherUsers = [];
@@ -7,7 +9,7 @@ let wsConnected = false;
 currentUser.username = localStorage.getItem("username");
 const passwordHash = localStorage.getItem("passwordHash");
 
-const ws = new WebSocket("wss://" + webSite + "/server/");
+const ws = new WebSocket("wss://" + webSite + ":" + port + "/ws/");
 
 ws.onopen = () => {
     console.log("Wss connected!");
@@ -43,8 +45,8 @@ function arrangeData(inputDataObject) {
     if(inputDataObject.length === undefined){
         if (inputDataObject.username === currentUser.username) {
             currentUser.playerStatus = inputDataObject.playerStatus;
-            pos.x = inputDataObject.x;
-            pos.y = inputDataObject.y;
+            pos.x = (inputDataObject.x !== null) ? inputDataObject.x : pos.x;
+            pos.y = (inputDataObject.y !== null) ? inputDataObject.y : pos.y;
         } else {
             let useId;
             for(let i = 0; i < otherUsers.length; ++i){
@@ -65,8 +67,8 @@ function arrangeData(inputDataObject) {
         for(let i = 0; i < inputDataObject.length; ++i){
             if (inputDataObject[i].username === currentUser.username) {
                 currentUser.playerStatus = inputDataObject[i].playerStatus;
-                pos.x = inputDataObject[i].x;
-                pos.y = inputDataObject[i].y;
+                pos.x = (inputDataObject[i].x !== null) ? inputDataObject[i].x : pos.x;
+                pos.y = (inputDataObject[i].y !== null) ? inputDataObject[i].y : pos.y;
             } else {
                 let useId;
                 for(let a = 0; a < otherUsers.length; ++a){
