@@ -1,0 +1,39 @@
+sudo ufw allow OpenSSH
+sudo ufw enable
+sudo apt update
+sudo apt install nginx
+sudo ufw allow "Nginx Full"
+sudo apt install php-fpm
+sudo mkdir /var/www/wss
+sudo chown -R $USER:$USER /var/www/wss
+sudo touch /etc/nginx/sites-available/wss
+sudo ln -s /etc/nginx/sites-available/wss /etc/nginx/sites-enabled/
+sudo unlink /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+sudo snap install --classic certbot
+ln -s /var/www/wss /home/$USER
+sudo chown -R $USER:$USER wss
+sudo apt install php-cli unzip
+curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
+HASH=`curl -sS https://composer.github.io/installer.sig`
+sudo php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
+mkdir ~/wss/ws
+cd ~/wss/ws
+composer require cboden/ratchet
+sudo apt install php-redis
+sudo apt install redis-server
+sudo apt install php-dev
+sudo echo "extension=redis" >> /etc/php/8.3/fpm/php.ini
+composer require clue/redis-react
+sudo apt install php-curl php-pear gnupg curl
+curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.2 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.2.list
+sudo apt update
+sudo apt install -y mongodb-org
+sudo systemctl start mongod
+sudo systemctl daemon-reload
+sudo systemctl enable mongod
+curl -fL --output /tmp/pie.phar https://github.com/php/pie/releases/latest/download/pie.phar && sudo mv /tmp/pie.phar /usr/local/bin/pie && sudo chmod +x /usr/local/bin/pie
+sudo pie install mongodb/mongodb-extension
+composer require mongodb/mongodb
+sudo apt install php-mongodb

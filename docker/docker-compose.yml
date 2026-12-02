@@ -1,0 +1,27 @@
+services:
+  wss:
+    image: wss-monolith:1.1
+    container_name: wss
+
+    restart: unless-stopped
+
+    ports:
+      - "8082:80"
+
+    volumes:
+      # Application files
+      - ${APP_DIR}/public:/var/www/wss/public:ro
+      - ${APP_DIR}/ws:/var/www/wss/ws:ro
+
+      # Nginx configuration
+      - ${APP_DIR}/docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+      # Persistent databases
+      - ${DATA_DIR}/mongodb:/var/lib/mongodb
+
+      # Redis files
+      - ${DATA_DIR}/redis:/var/lib/redis
+
+      # Log files
+#     - /home/ubuntu/wss-data/log:/var/log
+
